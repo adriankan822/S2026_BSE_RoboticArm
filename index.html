@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adrian's Engineering Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    html { scroll-behavior: smooth; }
+    .modal-backdrop { background-color: rgba(15, 23, 42, 0.85); }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-bold tracking-tight text-sky-400">
+        Adrian <span class="text-slate-100">Eng.</span>
+      </a>
+      <nav class="space-x-6 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
+        <a href="#about" class="hover:text-sky-400 transition">About</a>
+        <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="hover:text-sky-400 transition">
+          <i class="fa-brands fa-github mr-1"></i>GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-6 py-20 text-center">
+    <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold uppercase tracking-wider text-sky-400 bg-sky-400/10 rounded-full border border-sky-400/20">
+      Mechanical &amp; Hardware Engineering
+    </span>
+    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
+      Building Systems from <span class="text-sky-400">First Principles</span>
+    </h1>
+    <p class="max-w-2xl mx-auto text-slate-400 text-lg mb-8">
+      A collection of my experimental research, robotics builds, fluid dynamics analyses, and electronics projects—complete with live demos, research papers, and documentation.
+    </p>
+    <a href="#projects" class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-6 py-3 rounded-lg transition">
+      Explore Projects <i class="fa-solid fa-arrow-down"></i>
+    </a>
+  </section>
+
+  <!-- Filter & Projects Grid -->
+  <section id="projects" class="max-w-6xl mx-auto px-6 py-12">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+      <h2 class="text-3xl font-bold">Featured Projects</h2>
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-sky-500 text-slate-950">All</button>
+        <button data-filter="hardware" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hardware &amp; Robotics</button>
+        <button data-filter="research" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Research &amp; Papers</button>
+        <button data-filter="web" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Code &amp; Simulation</button>
+      </div>
+    </div>
+
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards are injected automatically from the JavaScript array below -->
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800 mt-12">
+    <div class="max-w-3xl">
+      <h2 class="text-3xl font-bold mb-4">About Me</h2>
+      <p class="text-slate-400 leading-relaxed mb-4">
+        I'm a high school junior passionate about mechanical engineering, fluid dynamics, embedded systems, and prototyping. Whether designing 3D-printed wind tunnel airflow ducts, programming Arduino robotic arms, or analyzing electric aviation propulsion, I love turning theoretical equations into testable physical systems.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
+    <p>&copy; 2026 Adrian. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <!-- Embedded Viewer Modal (for GitHub Pages, Google Docs, and PDFs) -->
+  <div id="viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-5xl h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-950">
+        <div>
+          <h3 id="modal-title" class="font-semibold text-lg text-slate-100">Project Title</h3>
+          <p id="modal-subtitle" class="text-xs text-slate-400">Embedded Preview</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="text-xs bg-slate-800 hover:bg-slate-700 text-sky-400 px-3 py-1.5 rounded-md transition inline-flex items-center gap-1.5">
+            Open in New Tab <i class="fa-solid fa-up-right-from-square"></i>
+          </a>
+          <button id="close-modal" class="text-slate-400 hover:text-white text-xl px-2" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Modal Body (Iframe) -->
+      <div class="flex-1 bg-white relative">
+        <iframe id="modal-iframe" src="" class="w-full h-full border-0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Data & Logic -->
+  <script>
+    /**
+     * =========================================================================
+     * ADD OR EDIT YOUR PROJECTS HERE
+     * =========================================================================
+     * Supported embed types:
+     *   - "github-page": Any live GitHub Pages URL (e.g., https://user.github.io/repo/)
+     *   - "google-doc" : A Google Doc embed URL (change /edit to /preview at the end)
+     *   - "pdf"        : A direct link to a PDF in your repo (e.g., "./docs/paper.pdf")
+     *                    or Google Drive PDF preview link
+     */
+    const projects = [
+      {
+        title: "Convective Cooling & Mist Visualization",
+        category: "research",
+        tags: ["Fluid Dynamics", "3D Printing", "Wind Tunnel"],
+        description: "Evaluating low-cost mist visualization as a predictor of convective cooling performance across 3D-printed airflow duct geometries.",
+        links: [
+          {
+            label: "Read Paper (PDF)",
+            type: "pdf",
+            // Replace with your actual PDF path in GitHub or Google Drive preview link
+            url: "./docs/convective-cooling-paper.pdf",
+            embedUrl: "./docs/convective-cooling-paper.pdf"
+          },
+          {
+            label: "GitHub Repo",
+            type: "external",
+            url: "https://github.com/YOUR_GITHUB_USERNAME/wind-tunnel-analysis"
+          }
+        ]
+      },
+      {
+        title: "Arduino Servo Robotic Arm",
+        category: "hardware",
+        tags: ["Arduino", "C++", "Robotics", "CAD"],
+        description: "Enhanced servo-controlled robotic arm featuring move recording, replay functionality, push-button controls, and a segmented directional display.",
+        links: [
+          {
+            label: "Live GitHub Page",
+            type: "github-page",
+            url: "https://YOUR_GITHUB_USERNAME.github.io/arduino-robotic-arm/",
+            embedUrl: "https://YOUR_GITHUB_USERNAME.github.io/arduino-robotic-arm/"
+          },
+          {
+            label: "GitHub Repo",
+            type: "external",
+            url: "https://github.com/YOUR_GITHUB_USERNAME/arduino-robotic-arm"
+          }
+        ]
+      },
+      {
+        title: "Electric Aviation Market Compatibility",
+        category: "research",
+        tags: ["Aerodynamics", "Literature Review", "APA 7"],
+        description: "Techno-economic and aerodynamic literature review evaluating full-electric aircraft propulsion and commercial viability.",
+        links: [
+          {
+            label: "View Google Doc",
+            type: "google-doc",
+            // Replace DOC_ID with your Google Doc ID and keep /preview at the end for embedding
+            url: "https://docs.google.com/document/d/YOUR_DOC_ID/edit",
+            embedUrl: "https://docs.google.com/document/d/YOUR_DOC_ID/preview"
+          }
+        ]
+      },
+      {
+        title: "4-Push-Button Combination Lock Circuit",
+        category: "hardware",
+        tags: ["Electronics", "Breadboard", "Digital Logic"],
+        description: "Breadboard hardware security circuit utilizing sequential button inputs, capacitor timing, and LED status feedback.",
+        links: [
+          {
+            label: "Documentation (PDF)",
+            type: "pdf",
+            url: "./docs/combination-lock-schematic.pdf",
+            embedUrl: "./docs/combination-lock-schematic.pdf"
+          }
+        ]
+      },
+      {
+        title: "AI Revolution in Architecture",
+        category: "web",
+        tags: ["Machine Learning", "Optimization", "Research"],
+        description: "Research manuscript exploring how supervised and unsupervised learning can reduce material waste and production costs in architecture.",
+        links: [
+          {
+            label: "View Google Doc",
+            type: "google-doc",
+            url: "https://docs.google.com/document/d/YOUR_DOC_ID/edit",
+            embedUrl: "https://docs.google.com/document/d/YOUR_DOC_ID/preview"
+          }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("projects-grid");
+    const modal = document.getElementById("viewer-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalSubtitle = document.getElementById("modal-subtitle");
+    const modalIframe = document.getElementById("modal-iframe");
+    const modalExternal = document.getElementById("modal-external-link");
+    const closeModalBtn = document.getElementById("close-modal");
+
+    function getIcon(type) {
+      if (type === "pdf") return "fa-regular fa-file-pdf";
+      if (type === "google-doc") return "fa-regular fa-file-lines";
+      if (type === "github-page") return "fa-solid fa-globe";
+      return "fa-brands fa-github";
+    }
+
+    function renderProjects(filter = "all") {
+      grid.innerHTML = "";
+      const filtered = filter === "all" ? projects : projects.filter(p => p.category === filter);
+
+      filtered.forEach(project => {
+        const card = document.createElement("article");
+        card.className = "bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition";
+
+        const tagsHtml = project.tags
+          .map(tag => `<span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-sky-300 font-medium">${tag}</span>`)
+          .join("");
+
+        const buttonsHtml = project.links.map(link => {
+          if (link.type === "external") {
+            return `
+              <a href="${link.url}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
+                <i class="${getIcon(link.type)}"></i> ${link.label}
+              </a>`;
+          }
+          return `
+            <button onclick='openEmbed(${JSON.stringify(project.title)}, ${JSON.stringify(link.label)}, ${JSON.stringify(link.embedUrl)}, ${JSON.stringify(link.url)})'
+                    class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition">
+              <i class="${getIcon(link.type)}"></i> ${link.label}
+            </button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div>
+            <div class="flex flex-wrap gap-2 mb-3">${tagsHtml}</div>
+            <h3 class="text-xl font-bold text-slate-100 mb-2">${project.title}</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">${project.description}</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
+            ${buttonsHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openEmbed(title, subtitle, embedUrl, externalUrl) {
+      modalTitle.textContent = title;
+      modalSubtitle.textContent = subtitle + " — Embedded Preview";
+      modalIframe.src = embedUrl;
+      modalExternal.href = externalUrl;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeEmbed() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      modalIframe.src = "";
+      document.body.style.overflow = "";
+    }
+
+    closeModalBtn.addEventListener("click", closeEmbed);
+    modal.addEventListener("click", e => { if (e.target === modal) closeEmbed(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeEmbed(); });
+
+    // Filter button logic
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        btn.className = "filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-sky-500 text-slate-950";
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Initial render
+    renderProjects();
+  </script>
+</body>
+</html>
